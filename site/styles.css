@@ -78,5 +78,6 @@ footer.site ul { list-style: none; padding: 0; margin: 8px 0 16px; display: flex
   header.site .wrap { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   header.site nav { gap: 12px; margin-inline-start: 0; width: 100%; justify-content: space-between; }
   header.site nav .nav-guides { display: none; }
+  details.lang ul { inset-inline-end: auto; inset-inline-start: 0; }
   .hero .wrap { padding-top: 48px; padding-bottom: 44px; }
 }
