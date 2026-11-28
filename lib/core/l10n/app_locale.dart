@@ -5,15 +5,21 @@ import '../services/user_profile_service.dart';
 import 'app_languages.dart';
 
 class LocaleOverride extends Notifier<String?> {
+  /// Starts from `?lang=` so links from the localized static site keep the
+  /// visitor's chosen language.
   @override
-  String? build() => null;
+  String? build() {
+    final code = Uri.base.queryParameters['lang'];
+    return isSupportedAppLanguage(code) ? code : null;
+  }
 
   void setCode(String? code) => state = code;
 }
 
 /// Session override used before a profile is saved (auth + onboarding).
-final localeOverrideProvider =
-    NotifierProvider<LocaleOverride, String?>(LocaleOverride.new);
+final localeOverrideProvider = NotifierProvider<LocaleOverride, String?>(
+  LocaleOverride.new,
+);
 
 /// Active UI locale: override → profile → device → English.
 final appLocaleProvider = Provider<Locale>((ref) {

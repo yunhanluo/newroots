@@ -8,7 +8,7 @@
   },
   "hosting": {
     "site": "newroots",
-    "public": "build/web",
+    "public": "build/site",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -16,8 +16,8 @@
     ],
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/app/**",
+        "destination": "/app/index.html"
       }
     ],
     "headers": [
@@ -31,13 +31,114 @@
         ]
       },
       {
-        "source": "**/*.@(html|js|mjs|wasm|json)",
+        "source": "**/*.@(html|js|mjs|wasm|json|xml|txt|css)",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/app/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/landing",
+        "destination": "/app/landing",
+        "type": 301
+      },
+      {
+        "source": "/auth",
+        "destination": "/app/auth",
+        "type": 301
+      },
+      {
+        "source": "/signup",
+        "destination": "/app/signup",
+        "type": 301
+      },
+      {
+        "source": "/welcome",
+        "destination": "/app/welcome",
+        "type": 301
+      },
+      {
+        "source": "/onboarding",
+        "destination": "/app/onboarding",
+        "type": 301
+      },
+      {
+        "source": "/profile",
+        "destination": "/app/profile",
+        "type": 301
+      },
+      {
+        "source": "/roadmap",
+        "destination": "/app/roadmap",
+        "type": 301
+      },
+      {
+        "source": "/housing",
+        "destination": "/app/housing",
+        "type": 301
+      },
+      {
+        "source": "/career",
+        "destination": "/app/career",
+        "type": 301
+      },
+      {
+        "source": "/english",
+        "destination": "/app/english",
+        "type": 301
+      },
+      {
+        "source": "/scamshield",
+        "destination": "/app/scamshield",
+        "type": 301
+      },
+      {
+        "source": "/safety",
+        "destination": "/app/safety",
+        "type": 301
+      },
+      {
+        "source": "/education",
+        "destination": "/app/education",
+        "type": 301
+      },
+      {
+        "source": "/education/:rest*",
+        "destination": "/app/education/:rest*",
+        "type": 301
+      },
+      {
+        "source": "/healthcare",
+        "destination": "/app/healthcare",
+        "type": 301
+      },
+      {
+        "source": "/healthcare/:rest*",
+        "destination": "/app/healthcare/:rest*",
+        "type": 301
+      },
+      {
+        "source": "/support-groups",
+        "destination": "/app/support-groups",
+        "type": 301
+      },
+      {
+        "source": "/support-groups/:rest*",
+        "destination": "/app/support-groups/:rest*",
+        "type": 301
       }
     ]
   },
