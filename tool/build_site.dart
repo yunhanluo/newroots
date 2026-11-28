@@ -139,7 +139,7 @@ void _writeHome(_Strings s, List<Map<String, dynamic>> guides) {
 <div class="hero"><div class="wrap">
 <h1>${e(s['heroTitle'])}</h1>
 <p class="lead">${e(s['landingPurpose'])}</p>
-<div class="actions"><a class="btn light" href="/app/signup">${e(s['actionSignUp'])}</a><a class="btn outline" href="/app/auth">${e(s['actionLogIn'])}</a></div>
+<div class="actions"><a class="btn light" href="/app/signup${s.langQuery}">${e(s['actionSignUp'])}</a><a class="btn outline" href="/app/auth${s.langQuery}">${e(s['actionLogIn'])}</a></div>
 </div></div>
 <main id="main" class="wrap">
 <section class="about"><p>${e(s['welcomePurpose'])}</p></section>
@@ -246,7 +246,7 @@ void _writeGuide(_Strings s, String id, Map<String, dynamic> g) {
 <p class="lede">${e(g['landingBody'])}</p>
 <nav class="toc" aria-label="${e(s['contents'])}"><strong>${e(s['contents'])}</strong><ol>$toc</ol></nav>
 $content
-<aside class="cta"><h2>${e(s['guideCtaTitle'])}</h2><p>${e(s['guideCtaBody'])}</p><a class="btn light" href="/app/signup">${e(s['actionSignUp'])}</a></aside>
+<aside class="cta"><h2>${e(s['guideCtaTitle'])}</h2><p>${e(s['guideCtaBody'])}</p><a class="btn light" href="/app/signup${s.langQuery}">${e(s['actionSignUp'])}</a></aside>
 <p class="disclaimer">${e(s['disclaimer'])}</p>
 </article></main>''';
 
@@ -492,6 +492,8 @@ class _Strings {
   final Map<String, dynamic> _site;
   final Map<String, dynamic> _arb;
   final String nativeName;
+
+  String get langQuery => lang == 'en' ? '' : '?lang=$lang';
 
   String get arrow => _rtl.contains(lang) ? '&larr;' : '&rarr;';
 
