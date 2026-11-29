@@ -143,7 +143,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomePurpose.
   ///
   /// In en, this message translates to:
-  /// **'NewRoots is an app for immigrants in California, created for the 2026 Congressional App Challenge. It helps you find trusted local help and take the next step—all in your preferred language.'**
+  /// **'NewRoots is an app for immigrants in California. It helps you find trusted local help and take the next step—all in your preferred language.'**
   String get welcomePurpose;
 
   /// No description provided for @welcomeContinue.

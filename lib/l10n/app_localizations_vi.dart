@@ -27,7 +27,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcomePurpose =>
-      'NewRoots là ứng dụng dành cho người nhập cư ở California, được tạo cho Congressional App Challenge 2026. Ứng dụng giúp bạn tìm hỗ trợ địa phương đáng tin và bước tiếp theo—tất cả bằng ngôn ngữ bạn chọn.';
+      'NewRoots là ứng dụng dành cho người nhập cư ở California. Ứng dụng giúp bạn tìm hỗ trợ địa phương đáng tin và bước tiếp theo—tất cả bằng ngôn ngữ bạn chọn.';
 
   @override
   String get welcomeContinue => 'Tiếp tục';
