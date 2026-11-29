@@ -91,14 +91,14 @@ void _writeHome(_Strings s, List<Map<String, dynamic>> guides) {
     final href = _localePath(s.lang, 'guides/${_guideIds[i]}/');
     guideCards.write(
       '''
-<div class="card"><h3><a href="$href">${e(g['title'])}</a></h3><p>${e(g['landingBody'])}</p><a class="more" href="$href">${e(s['readGuide'])} ${s.arrow}</a></div>''',
+<div class="card"><h3><a href="$href">${e(g['title'])}</a></h3><p>${e(g['landingBody'])}</p><a class="more" href="$href" aria-label="${e(s['readGuide'])}">${s.arrow}</a></div>''',
     );
   }
   final toolCards = StringBuffer();
   for (final (name, desc, route) in _tools) {
     toolCards.write(
       '''
-<div class="card"><h3>${e(s[name])}</h3><p>${e(s[desc])}</p><a class="more" href="/app/$route">${e(s['openApp'])} ${s.arrow}</a></div>''',
+<div class="card"><h3>${e(s[name])}</h3><p>${e(s[desc])}</p><a class="more" href="/app/$route" aria-label="${e(s['openApp'])}">${s.arrow}</a></div>''',
     );
   }
 
@@ -414,7 +414,6 @@ $head</head>
 <nav aria-label="Main">
 <a class="nav-guides" href="${_localePath(s.lang, '')}#guides">${e(s['guidesHeading'])}</a>
 <details class="lang"><summary>${e(s['language'])}: ${e(s.nativeName)}</summary><ul>$langLinks</ul></details>
-<a class="btn primary small" href="/app/">${e(s['openApp'])}</a>
 </nav>
 </div></header>
 $body
