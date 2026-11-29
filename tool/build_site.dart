@@ -414,7 +414,6 @@ $head</head>
 <nav aria-label="Main">
 <a class="nav-guides" href="${_localePath(s.lang, '')}#guides">${e(s['guidesHeading'])}</a>
 <details class="lang"><summary>${e(s['language'])}: ${e(s.nativeName)}</summary><ul>$langLinks</ul></details>
-<a class="btn primary small" href="/app/">${e(s['openApp'])}</a>
 </nav>
 </div></header>
 $body
