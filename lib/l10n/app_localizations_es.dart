@@ -26,7 +26,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get welcomePurpose =>
-      'NewRoots es una app para inmigrantes en California, creada para el Congressional App Challenge 2026. Le ayuda a encontrar ayuda local de confianza y a dar el siguiente paso, todo en su idioma preferido.';
+      'NewRoots es una app para inmigrantes en California. Le ayuda a encontrar ayuda local de confianza y a dar el siguiente paso, todo en su idioma preferido.';
 
   @override
   String get welcomeContinue => 'Continuar';

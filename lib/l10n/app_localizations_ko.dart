@@ -25,7 +25,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get welcomePurpose =>
-      'NewRoots는 캘리포니아 이민자를 위한 앱으로, 2026 Congressional App Challenge를 위해 만들었습니다. 믿을 수 있는 지역 도움을 찾고 다음 걸음을 내딛도록 돕습니다. 모두 선호하는 언어로 제공됩니다.';
+      'NewRoots는 캘리포니아 이민자를 위한 앱입니다. 믿을 수 있는 지역 도움을 찾고 다음 걸음을 내딛도록 돕습니다. 모두 선호하는 언어로 제공됩니다.';
 
   @override
   String get welcomeContinue => '계속';

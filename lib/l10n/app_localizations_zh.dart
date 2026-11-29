@@ -25,7 +25,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get welcomePurpose =>
-      'NewRoots 是为加州移民打造的应用，为 2026 Congressional App Challenge 而创建。它帮助您找到可信的本地帮助，迈出下一步——全部使用您的首选语言。';
+      'NewRoots 是为加州移民打造的应用。它帮助您找到可信的本地帮助，迈出下一步——全部使用您的首选语言。';
 
   @override
   String get welcomeContinue => '继续';
