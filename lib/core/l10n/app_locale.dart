@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../services/auth_service.dart';
+import '../services/pending_signup_store.dart';
 import '../services/user_profile_service.dart';
 import 'app_languages.dart';
 
@@ -21,11 +23,20 @@ final localeOverrideProvider = NotifierProvider<LocaleOverride, String?>(
   LocaleOverride.new,
 );
 
-/// Active UI locale: override → profile → device → English.
+/// Active UI locale: override → pending signup → profile → device → English.
 final appLocaleProvider = Provider<Locale>((ref) {
   final override = ref.watch(localeOverrideProvider);
   if (isSupportedAppLanguage(override)) {
     return Locale(normalizeAppLanguageCode(override));
+  }
+
+  final pending = ref.watch(pendingSignupProvider);
+  final currentUid = ref.watch(authStateProvider).value?.uid;
+  if (pending != null &&
+      currentUid != null &&
+      pending.uid == currentUid &&
+      isSupportedAppLanguage(pending.languageCode)) {
+    return Locale(normalizeAppLanguageCode(pending.languageCode));
   }
 
   final profileCode =

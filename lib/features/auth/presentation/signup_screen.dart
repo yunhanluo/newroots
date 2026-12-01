@@ -6,6 +6,7 @@ import '../../../core/l10n/app_languages.dart';
 import '../../../core/l10n/app_locale.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/services/auth_service.dart';
+import '../../../core/services/pending_signup_store.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../welcome/presentation/welcome_screen.dart';
 import 'widgets/auth_widgets.dart';
@@ -76,12 +77,22 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       final languageCode = ref.read(appLocaleProvider).languageCode;
       ref.read(localeOverrideProvider.notifier).setCode(languageCode);
       ref.read(justSignedUpProvider.notifier).mark();
-      await ref
-          .read(authServiceProvider)
-          .createAccountWithEmail(email, password, languageCode: languageCode);
+      final authService = ref.read(authServiceProvider);
+      await authService.createAccountWithEmail(
+        email,
+        password,
+        languageCode: languageCode,
+      );
+      final uid = authService.currentUser?.uid;
+      if (uid != null) {
+        await ref
+            .read(pendingSignupProvider.notifier)
+            .setPending(uid: uid, languageCode: languageCode);
+      }
       if (mounted) context.goNamed(Routes.verifyEmail);
     } on AuthException catch (e) {
       ref.read(justSignedUpProvider.notifier).clear();
+      await ref.read(pendingSignupProvider.notifier).clear();
       if (mounted) {
         setState(
           () =>

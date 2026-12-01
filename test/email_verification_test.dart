@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:newroots/core/l10n/app_locale.dart';
 import 'package:newroots/core/router/app_router.dart';
 import 'package:newroots/core/services/auth_service.dart';
+import 'package:newroots/core/services/pending_signup_store.dart';
 import 'package:newroots/features/auth/presentation/verify_email_screen.dart';
 import 'package:newroots/features/welcome/presentation/welcome_screen.dart';
 import 'package:newroots/l10n/app_localizations.dart';
@@ -282,6 +284,65 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       expect(watchedUids, ['u1']);
       expect(container.read(testProvider).value, 'data-u1');
+    },
+  );
+
+  testWidgets(
+    'persisted pending signup preserves language and /welcome redirect across reload',
+    (tester) async {
+      final fakeAuth = _FakeAuthService(
+        initialUser: const AppUser(
+          uid: 'u1',
+          email: 'reloaded@example.com',
+          emailVerified: false,
+        ),
+      );
+      addTearDown(fakeAuth.dispose);
+
+      late GoRouter router;
+      late Locale activeLocale;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authServiceProvider.overrideWithValue(fakeAuth),
+            initialPendingSignupProvider.overrideWithValue(
+              const PendingSignupState(uid: 'u1', languageCode: 'es'),
+            ),
+          ],
+          child: Consumer(
+            builder: (context, ref, _) {
+              router = ref.watch(routerProvider);
+              activeLocale = ref.watch(appLocaleProvider);
+              return MaterialApp.router(
+                locale: activeLocale,
+                routerConfig: router,
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                supportedLocales: AppLocalizations.supportedLocales,
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(activeLocale.languageCode, 'es');
+      expect(
+        router.routerDelegate.currentConfiguration.uri.path,
+        '/verify-email',
+      );
+
+      // Simulate verification after reload (justSignedUpProvider is false).
+      fakeAuth.nextReloadVerified = true;
+      await fakeAuth.reloadEmailVerified();
+      await tester.pumpAndSettle();
+
+      expect(router.routerDelegate.currentConfiguration.uri.path, '/welcome');
+      expect(activeLocale.languageCode, 'es');
     },
   );
 }

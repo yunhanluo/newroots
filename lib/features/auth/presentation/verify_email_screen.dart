@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/app_locale.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/services/auth_service.dart';
+import '../../../core/services/pending_signup_store.dart';
 import '../../../core/services/user_profile_service.dart';
 import '../../../core/widgets/language_menu_button.dart';
 import '../../../l10n/app_localizations.dart';
@@ -83,9 +84,17 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
           .reloadEmailVerified();
       if (!mounted) return;
       if (verified) {
-        final justSignedUp = ref.read(justSignedUpProvider);
-        if (justSignedUp) {
-          final languageCode = ref.read(appLocaleProvider).languageCode;
+        final uid = ref.read(authServiceProvider).currentUser?.uid;
+        final pending = ref.read(pendingSignupProvider);
+        final hasPending = pending != null && pending.uid == uid;
+        final isNewSignup = ref.read(justSignedUpProvider) || hasPending;
+        if (isNewSignup) {
+          final languageCode =
+              ref.read(localeOverrideProvider) ??
+              (hasPending ? pending.languageCode : null) ??
+              ref.read(appLocaleProvider).languageCode;
+          ref.read(localeOverrideProvider.notifier).setCode(languageCode);
+          ref.read(justSignedUpProvider.notifier).mark();
           try {
             await ref
                 .read(userProfileServiceProvider)
@@ -93,6 +102,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
           } catch (_) {
             // Onboarding still has the session language.
           }
+          await ref.read(pendingSignupProvider.notifier).clear();
           if (mounted) context.goNamed(Routes.welcome);
         } else {
           context.goNamed(Routes.home);
@@ -151,6 +161,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
 
   Future<void> _signOut() async {
     ref.read(justSignedUpProvider.notifier).clear();
+    unawaited(ref.read(pendingSignupProvider.notifier).clear());
     await ref.read(authServiceProvider).signOut();
   }
 

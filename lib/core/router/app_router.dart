@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../services/auth_service.dart';
+import '../services/pending_signup_store.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/auth/presentation/landing_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
@@ -88,11 +89,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (loc == '/verify-email' || loc == '/privacy') return null;
         return '/verify-email';
       }
+      final hasPendingSignup = ref.read(pendingSignupProvider)?.uid == user.uid;
+      final isNewSignup = ref.read(justSignedUpProvider) || hasPendingSignup;
       if (loc == '/landing' ||
           loc == '/auth' ||
           loc == '/signup' ||
           loc == '/verify-email') {
-        return ref.read(justSignedUpProvider) ? '/welcome' : '/';
+        return isNewSignup ? '/welcome' : '/';
+      }
+      if (loc == '/' && hasPendingSignup) {
+        return '/welcome';
       }
       return null;
     },
