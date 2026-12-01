@@ -222,7 +222,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       if (mounted) setState(() => _saving = false);
     }
 
-    if (mounted) context.goNamed(Routes.profile);
+    if (mounted) {
+      context.goNamed(Routes.roadmap, queryParameters: const {'generate': '1'});
+    }
   }
 
   String _saveErrorMessage(FirebaseException e) {

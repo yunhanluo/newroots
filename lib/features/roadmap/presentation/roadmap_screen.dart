@@ -17,7 +17,11 @@ import 'widgets/roadmap_section_card.dart';
 
 /// Personalized integration roadmap generated from onboarding survey data.
 class RoadmapScreen extends ConsumerStatefulWidget {
-  const RoadmapScreen({super.key});
+  const RoadmapScreen({super.key, this.autoGenerate = false});
+
+  /// Set after the onboarding survey: generates the roadmap on open when the
+  /// user doesn't have one yet.
+  final bool autoGenerate;
 
   @override
   ConsumerState<RoadmapScreen> createState() => _RoadmapScreenState();
@@ -53,6 +57,41 @@ class _RoadmapScreenState extends ConsumerState<RoadmapScreen> {
         _runDebugStatusCheck();
       });
     }
+    if (widget.autoGenerate) {
+      _generating = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoGenerate());
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant RoadmapScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.autoGenerate && !oldWidget.autoGenerate && !_generating) {
+      _generating = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoGenerate());
+    }
+  }
+
+  Future<void> _autoGenerate() async {
+    UserProfileData? profile;
+    IntegrationRoadmap? existing;
+    try {
+      profile = await ref
+          .read(userProfileServiceProvider)
+          .getCurrentUserProfile();
+      existing = await ref.read(roadmapServiceProvider).getRoadmap();
+    } catch (error) {
+      debugPrint('Roadmap auto-generate failed to load data: $error');
+    }
+    if (!mounted) return;
+    if (profile == null ||
+        !profile.hasSurveyData ||
+        existing == null ||
+        !existing.isEmpty) {
+      setState(() => _generating = false);
+      return;
+    }
+    await _generateRoadmap(profile, existing);
   }
 
   Future<void> _runDebugStatusCheck() async {
@@ -112,7 +151,8 @@ class _RoadmapScreenState extends ConsumerState<RoadmapScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (profile == null || !profile.hasSurveyData) ...[
+                      if (!_generating &&
+                          (profile == null || !profile.hasSurveyData)) ...[
                         _EmptySurveyCard(
                           message: l10n.roadmapEmptySurvey,
                           actionLabel: l10n.actionTakeSurvey,
