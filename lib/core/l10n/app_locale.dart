@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +17,20 @@ class LocaleOverride extends Notifier<String?> {
     return isSupportedAppLanguage(code) ? code : null;
   }
 
-  void setCode(String? code) => state = code;
+  void setCode(String? code) {
+    state = code;
+    if (code == null || !isSupportedAppLanguage(code)) return;
+    final pending = ref.read(pendingSignupProvider);
+    if (pending == null || pending.languageCode == code) return;
+    final currentUid = ref.read(authServiceProvider).currentUser?.uid;
+    if (currentUid != null && pending.uid == currentUid) {
+      unawaited(
+        ref
+            .read(pendingSignupProvider.notifier)
+            .setPending(uid: currentUid, languageCode: code),
+      );
+    }
+  }
 }
 
 /// Session override used before a profile is saved (auth + onboarding).

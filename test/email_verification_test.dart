@@ -336,13 +336,21 @@ void main() {
         '/verify-email',
       );
 
+      // Changing language while unverified also updates persisted pending signup.
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(VerifyEmailScreen)),
+      );
+      container.read(localeOverrideProvider.notifier).setCode('vi');
+      await tester.pump();
+      expect(container.read(pendingSignupProvider)?.languageCode, 'vi');
+
       // Simulate verification after reload (justSignedUpProvider is false).
       fakeAuth.nextReloadVerified = true;
       await fakeAuth.reloadEmailVerified();
       await tester.pumpAndSettle();
 
       expect(router.routerDelegate.currentConfiguration.uri.path, '/welcome');
-      expect(activeLocale.languageCode, 'es');
+      expect(activeLocale.languageCode, 'vi');
     },
   );
 }
