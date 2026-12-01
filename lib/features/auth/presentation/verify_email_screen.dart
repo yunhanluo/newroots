@@ -22,6 +22,8 @@ class VerifyEmailScreen extends ConsumerStatefulWidget {
   ConsumerState<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
 }
 
+enum _VerifyBanner { notVerifiedYet, resent, authError }
+
 class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
     with WidgetsBindingObserver {
   static const _resendCooldownSeconds = 60;
@@ -30,8 +32,8 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
   bool _resending = false;
   int _cooldownSeconds = 0;
   Timer? _cooldownTimer;
-  String? _error;
-  String? _notice;
+  _VerifyBanner? _banner;
+  AuthErrorCode? _errorCode;
 
   @override
   void initState() {
@@ -71,8 +73,8 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
     if (!silent) {
       setState(() {
         _checking = true;
-        _error = null;
-        _notice = null;
+        _banner = null;
+        _errorCode = null;
       });
     } else {
       _checking = true;
@@ -110,16 +112,17 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
         return;
       }
       if (!silent) {
-        setState(
-          () => _error = AppLocalizations.of(context).authVerifyEmailNotYet,
-        );
+        setState(() {
+          _banner = _VerifyBanner.notVerifiedYet;
+          _errorCode = null;
+        });
       }
     } on AuthException catch (e) {
       if (!silent && mounted) {
-        setState(
-          () =>
-              _error = localizedAuthError(AppLocalizations.of(context), e.code),
-        );
+        setState(() {
+          _banner = _VerifyBanner.authError;
+          _errorCode = e.code;
+        });
       }
     } finally {
       if (mounted) {
@@ -134,8 +137,8 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
     if (_resending || _cooldownSeconds > 0) return;
     setState(() {
       _resending = true;
-      _error = null;
-      _notice = null;
+      _banner = null;
+      _errorCode = null;
     });
     try {
       final languageCode = ref.read(appLocaleProvider).languageCode;
@@ -144,15 +147,16 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
           .sendEmailVerification(languageCode: languageCode);
       if (!mounted) return;
       _startCooldown();
-      setState(
-        () => _notice = AppLocalizations.of(context).authVerifyEmailResent,
-      );
+      setState(() {
+        _banner = _VerifyBanner.resent;
+        _errorCode = null;
+      });
     } on AuthException catch (e) {
       if (mounted) {
-        setState(
-          () =>
-              _error = localizedAuthError(AppLocalizations.of(context), e.code),
-        );
+        setState(() {
+          _banner = _VerifyBanner.authError;
+          _errorCode = e.code;
+        });
       }
     } finally {
       if (mounted) setState(() => _resending = false);
@@ -256,13 +260,20 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
                           ],
                         ),
                       ),
-                      if (_error != null) ...[
+                      if (_banner != null) ...[
                         const SizedBox(height: 16),
-                        AuthMessageBanner(message: _error!),
-                      ],
-                      if (_notice != null) ...[
-                        const SizedBox(height: 16),
-                        AuthMessageBanner(message: _notice!, isError: false),
+                        AuthMessageBanner(
+                          message: switch (_banner!) {
+                            _VerifyBanner.notVerifiedYet =>
+                              l10n.authVerifyEmailNotYet,
+                            _VerifyBanner.resent => l10n.authVerifyEmailResent,
+                            _VerifyBanner.authError => localizedAuthError(
+                              l10n,
+                              _errorCode ?? AuthErrorCode.unknown,
+                            ),
+                          },
+                          isError: _banner != _VerifyBanner.resent,
+                        ),
                       ],
                       const SizedBox(height: 20),
                       AuthPrimaryButton(
