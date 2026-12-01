@@ -1752,6 +1752,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorGeneric => 'Something went wrong. Please try again.';
 
   @override
+  String get authVerifyEmailSubtitle =>
+      'Verify your email to finish setting up your account.';
+
+  @override
+  String get authVerifyEmailTitle => 'Check your email';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return 'We sent a verification link to $email. Open the link in your inbox, then come back here to continue.';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint =>
+      'Don\'t see it? Check your spam or junk folder.';
+
+  @override
+  String get authVerifyEmailContinue => 'I\'ve verified my email';
+
+  @override
+  String get authVerifyEmailResend => 'Resend verification email';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get authVerifyEmailResent =>
+      'Verification email sent. Check your inbox.';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      'Your email isn\'t verified yet. Open the link we sent you, then try again.';
+
+  @override
   String get homeGreeting => 'Welcome back';
 
   @override

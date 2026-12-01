@@ -1743,6 +1743,41 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authErrorGeneric => 'कुछ गलत हो गया। कृपया फिर से कोशिश करें।';
 
   @override
+  String get authVerifyEmailSubtitle =>
+      'अपना खाता पूरा करने के लिए अपना ईमेल सत्यापित करें।';
+
+  @override
+  String get authVerifyEmailTitle => 'अपना ईमेल जांचें';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return 'हमने $email पर एक सत्यापन लिंक भेजा है। अपने इनबॉक्स में लिंक खोलें, फिर जारी रखने के लिए यहाँ वापस आएं।';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint =>
+      'नहीं दिख रहा? अपना स्पैम या जंक फ़ोल्डर जांचें।';
+
+  @override
+  String get authVerifyEmailContinue => 'मैंने अपना ईमेल सत्यापित कर लिया है';
+
+  @override
+  String get authVerifyEmailResend => 'सत्यापन ईमेल फिर से भेजें';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return '$seconds सेकंड में फिर से भेजें';
+  }
+
+  @override
+  String get authVerifyEmailResent =>
+      'सत्यापन ईमेल भेज दिया गया है। अपना इनबॉक्स जांचें।';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      'आपका ईमेल अभी सत्यापित नहीं हुआ है। भेजा गया लिंक खोलें और फिर से कोशिश करें।';
+
+  @override
   String get homeGreeting => 'फिर से स्वागत है';
 
   @override

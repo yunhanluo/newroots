@@ -62,6 +62,8 @@ final adminClaimProvider = StreamProvider<bool>((ref) {
 /// Runs once per sign-in to persist the admin claim for bootstrap accounts.
 final adminSyncProvider = FutureProvider<void>((ref) async {
   final user = ref.watch(authStateProvider).value;
-  if (user == null || !isBootstrapAdmin(user.email)) return;
+  if (user == null || !user.emailVerified || !isBootstrapAdmin(user.email)) {
+    return;
+  }
   await ref.read(adminServiceProvider).syncAdminClaim();
 });

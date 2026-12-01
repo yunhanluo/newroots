@@ -6,7 +6,6 @@ import '../../../core/l10n/app_languages.dart';
 import '../../../core/l10n/app_locale.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/services/auth_service.dart';
-import '../../../core/services/user_profile_service.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../welcome/presentation/welcome_screen.dart';
 import 'widgets/auth_widgets.dart';
@@ -79,16 +78,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       ref.read(justSignedUpProvider.notifier).mark();
       await ref
           .read(authServiceProvider)
-          .createAccountWithEmail(email, password);
-      try {
-        await ref
-            .read(userProfileServiceProvider)
-            .updateField('languageCode', languageCode);
-      } catch (_) {
-        // Account exists; onboarding still has the session language.
-      }
-      if (mounted) context.goNamed(Routes.welcome);
+          .createAccountWithEmail(email, password, languageCode: languageCode);
+      if (mounted) context.goNamed(Routes.verifyEmail);
     } on AuthException catch (e) {
+      ref.read(justSignedUpProvider.notifier).clear();
       if (mounted) {
         setState(
           () =>

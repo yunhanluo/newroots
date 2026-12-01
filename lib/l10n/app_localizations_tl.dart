@@ -1771,6 +1771,41 @@ class AppLocalizationsTl extends AppLocalizations {
   String get authErrorGeneric => 'May nangyaring mali. Pakisubukang muli.';
 
   @override
+  String get authVerifyEmailSubtitle =>
+      'I-verify ang inyong email upang matapos ang pag-set up ng inyong account.';
+
+  @override
+  String get authVerifyEmailTitle => 'Tingnan ang inyong email';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return 'Nagpadala kami ng verification link sa $email. Buksan ang link sa inyong inbox, pagkatapos ay bumalik dito upang magpatuloy.';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint =>
+      'Hindi makita? Tingnan ang inyong spam o junk folder.';
+
+  @override
+  String get authVerifyEmailContinue => 'Na-verify ko na ang aking email';
+
+  @override
+  String get authVerifyEmailResend => 'Ipadala muli ang verification email';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return 'Ipadala muli sa loob ng ${seconds}s';
+  }
+
+  @override
+  String get authVerifyEmailResent =>
+      'Naipadala na ang verification email. Tingnan ang inyong inbox.';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      'Hindi pa na-verify ang inyong email. Buksan ang link na ipinadala namin at subukang muli.';
+
+  @override
   String get homeGreeting => 'Maligayang pagbabalik';
 
   @override

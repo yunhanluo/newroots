@@ -743,6 +743,25 @@
   "authErrorNetwork": "No internet connection. Please try again.",
   "authErrorTooManyRequests": "Too many attempts. Please wait a moment and try again.",
   "authErrorGeneric": "Something went wrong. Please try again.",
+  "authVerifyEmailSubtitle": "Verify your email to finish setting up your account.",
+  "authVerifyEmailTitle": "Check your email",
+  "authVerifyEmailBody": "We sent a verification link to {email}. Open the link in your inbox, then come back here to continue.",
+  "@authVerifyEmailBody": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "authVerifyEmailSpamHint": "Don't see it? Check your spam or junk folder.",
+  "authVerifyEmailContinue": "I've verified my email",
+  "authVerifyEmailResend": "Resend verification email",
+  "authVerifyEmailResendWait": "Resend in {seconds}s",
+  "@authVerifyEmailResendWait": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "authVerifyEmailResent": "Verification email sent. Check your inbox.",
+  "authVerifyEmailNotYet": "Your email isn't verified yet. Open the link we sent you, then try again.",
   "homeGreeting": "Welcome back",
   "homeGreetingSubtitle": "What would you like to do today?",
   "homeProfileTooltip": "Your profile",

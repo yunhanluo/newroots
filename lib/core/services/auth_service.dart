@@ -8,7 +8,7 @@ class AuthService {
   final FirebaseAuth _auth;
 
   Stream<AppUser?> authStateChanges() {
-    return _auth.authStateChanges().map(_mapUser);
+    return _auth.userChanges().map(_mapUser);
   }
 
   AppUser? get currentUser => _mapUser(_auth.currentUser);
@@ -24,12 +24,55 @@ class AuthService {
     }
   }
 
-  Future<void> createAccountWithEmail(String email, String password) async {
+  Future<void> createAccountWithEmail(
+    String email,
+    String password, {
+    String? languageCode,
+  }) async {
     try {
-      await _auth.createUserWithEmailAndPassword(
+      final credential = await _auth.createUserWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
+      if (languageCode != null && languageCode.isNotEmpty) {
+        await _auth.setLanguageCode(languageCode);
+      }
+      try {
+        await credential.user?.sendEmailVerification();
+      } catch (_) {
+        // Account is created; the user can resend from the verification screen.
+      }
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(_errorCode(e));
+    }
+  }
+
+  Future<void> sendEmailVerification({String? languageCode}) async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+    try {
+      if (languageCode != null && languageCode.isNotEmpty) {
+        await _auth.setLanguageCode(languageCode);
+      }
+      await user.sendEmailVerification();
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(_errorCode(e));
+    }
+  }
+
+  /// Reloads the current Firebase user and refreshes the ID token once
+  /// verified so Firestore, Storage, and Cloud Functions see the updated claim.
+  Future<bool> reloadEmailVerified() async {
+    final user = _auth.currentUser;
+    if (user == null) return false;
+    try {
+      await user.reload();
+      final refreshed = _auth.currentUser;
+      if (refreshed != null && refreshed.emailVerified) {
+        await refreshed.getIdToken(true);
+        return true;
+      }
+      return false;
     } on FirebaseAuthException catch (e) {
       throw AuthException(_errorCode(e));
     }
@@ -53,6 +96,7 @@ class AuthService {
       uid: user.uid,
       email: user.email,
       phoneNumber: user.phoneNumber,
+      emailVerified: user.emailVerified,
     );
   }
 
@@ -103,11 +147,17 @@ class AuthException implements Exception {
 
 /// Lightweight user model independent of Firebase types.
 class AppUser {
-  const AppUser({required this.uid, this.email, this.phoneNumber});
+  const AppUser({
+    required this.uid,
+    this.email,
+    this.phoneNumber,
+    this.emailVerified = false,
+  });
 
   final String uid;
   final String? email;
   final String? phoneNumber;
+  final bool emailVerified;
 }
 
 final authServiceProvider = Provider<AuthService>(
@@ -126,8 +176,8 @@ Stream<T> watchForSignedInUser<T>({
   required T whenSignedOut,
   required Stream<T> Function(String uid) watch,
 }) async* {
-  final uid = ref.watch(authStateProvider).value?.uid;
+  final user = ref.watch(authStateProvider).value;
   yield whenSignedOut;
-  if (uid == null) return;
-  yield* watch(uid);
+  if (user == null || !user.emailVerified) return;
+  yield* watch(user.uid);
 }

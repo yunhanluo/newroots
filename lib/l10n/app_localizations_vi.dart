@@ -1749,6 +1749,41 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authErrorGeneric => 'Đã xảy ra lỗi. Vui lòng thử lại.';
 
   @override
+  String get authVerifyEmailSubtitle =>
+      'Xác minh email để hoàn tất thiết lập tài khoản của bạn.';
+
+  @override
+  String get authVerifyEmailTitle => 'Kiểm tra email của bạn';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return 'Chúng tôi đã gửi liên kết xác minh đến $email. Hãy mở liên kết trong hộp thư đến rồi quay lại đây để tiếp tục.';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint =>
+      'Không thấy email? Hãy kiểm tra thư mục thư rác hoặc spam.';
+
+  @override
+  String get authVerifyEmailContinue => 'Tôi đã xác minh email';
+
+  @override
+  String get authVerifyEmailResend => 'Gửi lại email xác minh';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return 'Gửi lại sau $seconds giây';
+  }
+
+  @override
+  String get authVerifyEmailResent =>
+      'Đã gửi email xác minh. Vui lòng kiểm tra hộp thư đến.';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      'Email của bạn chưa được xác minh. Hãy mở liên kết chúng tôi đã gửi rồi thử lại.';
+
+  @override
   String get homeGreeting => 'Chào mừng bạn trở lại';
 
   @override

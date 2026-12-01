@@ -8,6 +8,7 @@ import '../services/auth_service.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/auth/presentation/landing_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
+import '../../features/auth/presentation/verify_email_screen.dart';
 import '../../features/career/presentation/career_screen.dart';
 import '../../features/education/presentation/education_screen.dart';
 import '../../features/education/presentation/education_tutorial_screen.dart';
@@ -39,6 +40,7 @@ abstract class Routes {
   static const landing = 'landing';
   static const auth = 'auth';
   static const signup = 'signup';
+  static const verifyEmail = 'verify-email';
   static const privacy = 'privacy';
   static const onboarding = 'onboarding';
   static const welcome = 'welcome';
@@ -71,18 +73,25 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     refreshListenable: _GoRouterRefreshStream(authService.authStateChanges()),
     redirect: (context, state) {
-      final loggedIn = authService.currentUser != null;
+      final user = authService.currentUser;
+      final loggedIn = user != null;
+      final verified = user?.emailVerified ?? false;
+      final loc = state.matchedLocation;
       final atPublicRoute =
-          state.matchedLocation == '/landing' ||
-          state.matchedLocation == '/auth' ||
-          state.matchedLocation == '/signup' ||
-          state.matchedLocation == '/privacy';
+          loc == '/landing' ||
+          loc == '/auth' ||
+          loc == '/signup' ||
+          loc == '/privacy';
 
       if (!loggedIn) return atPublicRoute ? null : '/landing';
-      if (loggedIn &&
-          (state.matchedLocation == '/landing' ||
-              state.matchedLocation == '/auth' ||
-              state.matchedLocation == '/signup')) {
+      if (!verified) {
+        if (loc == '/verify-email' || loc == '/privacy') return null;
+        return '/verify-email';
+      }
+      if (loc == '/landing' ||
+          loc == '/auth' ||
+          loc == '/signup' ||
+          loc == '/verify-email') {
         return ref.read(justSignedUpProvider) ? '/welcome' : '/';
       }
       return null;
@@ -102,6 +111,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/signup',
         name: Routes.signup,
         builder: (context, state) => const SignupScreen(),
+      ),
+      GoRoute(
+        path: '/verify-email',
+        name: Routes.verifyEmail,
+        builder: (context, state) => const VerifyEmailScreen(),
       ),
       GoRoute(
         path: '/privacy',

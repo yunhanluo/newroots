@@ -1664,6 +1664,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authErrorGeneric => '出了点问题，请重试。';
 
   @override
+  String get authVerifyEmailSubtitle => '请验证您的电子邮箱以完成账户设置。';
+
+  @override
+  String get authVerifyEmailTitle => '查收您的电子邮件';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return '我们已向 $email 发送了验证链接。请在收件箱中打开链接，然后返回此处继续。';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint => '没有收到？请检查您的垃圾邮件文件夹。';
+
+  @override
+  String get authVerifyEmailContinue => '我已验证邮箱';
+
+  @override
+  String get authVerifyEmailResend => '重新发送验证邮件';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return '$seconds 秒后可重新发送';
+  }
+
+  @override
+  String get authVerifyEmailResent => '验证邮件已发送，请查收收件箱。';
+
+  @override
+  String get authVerifyEmailNotYet => '您的邮箱尚未验证。请打开我们发送的链接后再试。';
+
+  @override
   String get homeGreeting => '欢迎回来';
 
   @override
