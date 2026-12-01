@@ -63,6 +63,15 @@ class _RoadmapScreenState extends ConsumerState<RoadmapScreen> {
     }
   }
 
+  @override
+  void didUpdateWidget(covariant RoadmapScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.autoGenerate && !oldWidget.autoGenerate && !_generating) {
+      _generating = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoGenerate());
+    }
+  }
+
   Future<void> _autoGenerate() async {
     UserProfileData? profile;
     IntegrationRoadmap? existing;
