@@ -3246,6 +3246,60 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get authErrorGeneric;
 
+  /// No description provided for @authVerifyEmailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email to finish setting up your account.'**
+  String get authVerifyEmailSubtitle;
+
+  /// No description provided for @authVerifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get authVerifyEmailTitle;
+
+  /// No description provided for @authVerifyEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a verification link to {email}. Open the link in your inbox, then come back here to continue.'**
+  String authVerifyEmailBody(String email);
+
+  /// No description provided for @authVerifyEmailSpamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see it? Check your spam or junk folder.'**
+  String get authVerifyEmailSpamHint;
+
+  /// No description provided for @authVerifyEmailContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve verified my email'**
+  String get authVerifyEmailContinue;
+
+  /// No description provided for @authVerifyEmailResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend verification email'**
+  String get authVerifyEmailResend;
+
+  /// No description provided for @authVerifyEmailResendWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds}s'**
+  String authVerifyEmailResendWait(int seconds);
+
+  /// No description provided for @authVerifyEmailResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification email sent. Check your inbox.'**
+  String get authVerifyEmailResent;
+
+  /// No description provided for @authVerifyEmailNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email isn\'t verified yet. Open the link we sent you, then try again.'**
+  String get authVerifyEmailNotYet;
+
   /// No description provided for @homeGreeting.
   ///
   /// In en, this message translates to:

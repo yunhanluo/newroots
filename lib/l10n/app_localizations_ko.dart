@@ -1685,6 +1685,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String get authErrorGeneric => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override
+  String get authVerifyEmailSubtitle => '계정 설정을 완료하려면 이메일을 인증해 주세요.';
+
+  @override
+  String get authVerifyEmailTitle => '이메일을 확인해 주세요';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return '$email(으)로 인증 링크를 보냈습니다. 받은편지함에서 링크를 연 다음 여기로 돌아와 계속해 주세요.';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint => '메일이 보이지 않나요? 스팸함이나 정크 메일함을 확인해 주세요.';
+
+  @override
+  String get authVerifyEmailContinue => '이메일을 인증했습니다';
+
+  @override
+  String get authVerifyEmailResend => '인증 이메일 다시 보내기';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return '$seconds초 후 다시 보내기';
+  }
+
+  @override
+  String get authVerifyEmailResent => '인증 이메일을 보냈습니다. 받은편지함을 확인해 주세요.';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      '아직 이메일이 인증되지 않았습니다. 보내드린 링크를 연 후 다시 시도해 주세요.';
+
+  @override
   String get homeGreeting => '다시 오신 것을 환영합니다';
 
   @override

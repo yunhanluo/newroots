@@ -1765,6 +1765,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authErrorGeneric => 'Algo salió mal. Inténtelo de nuevo.';
 
   @override
+  String get authVerifyEmailSubtitle =>
+      'Verifique su correo electrónico para terminar de configurar su cuenta.';
+
+  @override
+  String get authVerifyEmailTitle => 'Revise su correo electrónico';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return 'Enviamos un enlace de verificación a $email. Abra el enlace en su bandeja de entrada y luego regrese aquí para continuar.';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint =>
+      '¿No lo ve? Revise su carpeta de correo no deseado o spam.';
+
+  @override
+  String get authVerifyEmailContinue => 'Ya verifiqué mi correo';
+
+  @override
+  String get authVerifyEmailResend => 'Reenviar correo de verificación';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return 'Reenviar en $seconds s';
+  }
+
+  @override
+  String get authVerifyEmailResent =>
+      'Correo de verificación enviado. Revise su bandeja de entrada.';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      'Su correo aún no está verificado. Abra el enlace que le enviamos e inténtelo de nuevo.';
+
+  @override
   String get homeGreeting => 'Bienvenido de nuevo';
 
   @override

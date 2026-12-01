@@ -1732,6 +1732,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authErrorGeneric => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
 
   @override
+  String get authVerifyEmailSubtitle =>
+      'تحقق من بريدك الإلكتروني لإكمال إعداد حسابك.';
+
+  @override
+  String get authVerifyEmailTitle => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String authVerifyEmailBody(String email) {
+    return 'أرسلنا رابط تحقق إلى $email. افتح الرابط في بريدك الوارد ثم عد إلى هنا للمتابعة.';
+  }
+
+  @override
+  String get authVerifyEmailSpamHint =>
+      'لا تجده؟ تحقق من مجلد الرسائل غير المرغوب فيها.';
+
+  @override
+  String get authVerifyEmailContinue => 'لقد تحققت من بريدي الإلكتروني';
+
+  @override
+  String get authVerifyEmailResend => 'إعادة إرسال رسالة التحقق';
+
+  @override
+  String authVerifyEmailResendWait(int seconds) {
+    return 'إعادة الإرسال خلال $seconds ث';
+  }
+
+  @override
+  String get authVerifyEmailResent =>
+      'تم إرسال رسالة التحقق. تفقد بريدك الوارد.';
+
+  @override
+  String get authVerifyEmailNotYet =>
+      'لم يتم التحقق من بريدك الإلكتروني بعد. افتح الرابط الذي أرسلناه ثم حاول مرة أخرى.';
+
+  @override
   String get homeGreeting => 'مرحبًا بعودتك';
 
   @override

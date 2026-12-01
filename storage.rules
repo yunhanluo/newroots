@@ -9,19 +9,23 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
     function isOwner(uid) {
-      return request.auth != null && request.auth.uid == uid;
+      return isSignedIn() && request.auth.uid == uid;
     }
 
     function isAdmin() {
-      return request.auth != null && (
+      return isSignedIn() && (
         request.auth.token.admin == true ||
         request.auth.token.email == 'y@yunhanluo.com'
       );
     }
 
     function isGroupMember(groupId) {
-      return request.auth != null &&
+      return isSignedIn() &&
         firestore.exists(
           /databases/(default)/documents/groups/$(groupId)/members/$(request.auth.uid)
         );

@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_locale.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/services/auth_service.dart';
+import '../../../core/services/pending_signup_store.dart';
+import '../../../core/services/user_profile_service.dart';
 import '../../../core/theme/brand_colors.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -21,17 +25,50 @@ final justSignedUpProvider = NotifierProvider<JustSignedUp, bool>(
 );
 
 /// How-to card shown after sign-up (and from Profile → Help).
-class WelcomeScreen extends ConsumerWidget {
+class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key, this.openGuide = false});
 
   /// From Profile → Help: Done returns to Profile instead of onboarding.
   final bool openGuide;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.openGuide) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _flushPendingSignup();
+      });
+    }
+  }
+
+  Future<void> _flushPendingSignup() async {
+    if (!mounted) return;
+    final uid = ref.read(authServiceProvider).currentUser?.uid;
+    final pending = ref.read(pendingSignupProvider);
+    if (pending == null || pending.uid != uid) return;
+    final languageCode =
+        ref.read(localeOverrideProvider) ?? pending.languageCode;
+    ref.read(localeOverrideProvider.notifier).setCode(languageCode);
+    try {
+      await ref
+          .read(userProfileServiceProvider)
+          .updateField('languageCode', languageCode);
+    } catch (_) {
+      // Onboarding still has the session language.
+    }
+    await ref.read(pendingSignupProvider.notifier).clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return PopScope(
-      canPop: openGuide,
+      canPop: widget.openGuide,
       child: Scaffold(
         backgroundColor: kBrandGreen,
         body: Column(
@@ -40,11 +77,11 @@ class WelcomeScreen extends ConsumerWidget {
               child: _WelcomeGuideCard(
                 purpose: l10n.welcomePurpose,
                 features: _welcomeFeatures(l10n),
-                buttonLabel: openGuide
+                buttonLabel: widget.openGuide
                     ? l10n.welcomeDone
                     : l10n.welcomeGetStarted,
                 onContinue: () {
-                  if (openGuide) {
+                  if (widget.openGuide) {
                     if (context.canPop()) {
                       context.pop();
                     } else {
@@ -53,6 +90,7 @@ class WelcomeScreen extends ConsumerWidget {
                     return;
                   }
                   ref.read(justSignedUpProvider.notifier).clear();
+                  ref.read(pendingSignupProvider.notifier).clear();
                   context.goNamed(Routes.onboarding);
                 },
               ),

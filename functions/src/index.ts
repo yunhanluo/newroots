@@ -69,11 +69,14 @@ const callableOptions = {
   secrets: [OPENAI_API_KEY],
 };
 
-/** Throws if the caller is not authenticated. */
+/** Throws if the caller is not authenticated with a verified email. */
 function requireAuth(request: CallableRequest): string {
   const uid = request.auth?.uid;
   if (!uid) {
     throw new HttpsError("unauthenticated", "Sign in required.");
+  }
+  if (request.auth?.token.email_verified !== true) {
+    throw new HttpsError("permission-denied", "Email verification required.");
   }
   return uid;
 }

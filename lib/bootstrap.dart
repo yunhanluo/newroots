@@ -10,6 +10,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'app.dart';
 import 'core/config/flavor_config.dart';
+import 'core/services/pending_signup_store.dart';
 import 'core/services/static_guide_service.dart';
 
 /// Shared startup logic for every flavor (see DEPLOY_PLAN.md §3).
@@ -32,7 +33,16 @@ Future<void> bootstrap({
 
   await _activateAppCheck(flavor);
 
-  runApp(const ProviderScope(child: NewRootsApp()));
+  final pendingSignup = await PendingSignupStore().load();
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        initialPendingSignupProvider.overrideWithValue(pendingSignup),
+      ],
+      child: const NewRootsApp(),
+    ),
+  );
 }
 
 /// Offline cache for Firestore docs (including `guides/{id}` after first fetch).
