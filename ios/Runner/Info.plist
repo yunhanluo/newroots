@@ -45,5 +45,17 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>app-1-45847088927-ios-48e02162b4c50201072a2a</string>
+				<string>app-1-9734463147-ios-78c33650461c0c400421ee</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
