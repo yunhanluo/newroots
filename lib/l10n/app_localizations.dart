@@ -3246,6 +3246,30 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get authErrorGeneric;
 
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @authOrDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOrDivider;
+
+  /// No description provided for @authErrorAccountExistsDifferentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already linked to another sign-in method. Log in with your email and password.'**
+  String get authErrorAccountExistsDifferentMethod;
+
+  /// No description provided for @authErrorPopupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in window was blocked. Allow pop-ups for this site and try again.'**
+  String get authErrorPopupBlocked;
+
   /// No description provided for @authVerifyEmailSubtitle.
   ///
   /// In en, this message translates to:

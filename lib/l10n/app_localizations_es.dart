@@ -1765,6 +1765,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authErrorGeneric => 'Algo salió mal. Inténtelo de nuevo.';
 
   @override
+  String get authContinueWithGoogle => 'Continuar con Google';
+
+  @override
+  String get authOrDivider => 'o';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      'Este correo ya está vinculado a otro método de inicio de sesión. Inicie sesión con su correo y contraseña.';
+
+  @override
+  String get authErrorPopupBlocked =>
+      'Se bloqueó la ventana de inicio de sesión. Permita las ventanas emergentes para este sitio e inténtelo de nuevo.';
+
+  @override
   String get authVerifyEmailSubtitle =>
       'Verifique su correo electrónico para terminar de configurar su cuenta.';
 

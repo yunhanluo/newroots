@@ -1749,6 +1749,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authErrorGeneric => 'Đã xảy ra lỗi. Vui lòng thử lại.';
 
   @override
+  String get authContinueWithGoogle => 'Tiếp tục với Google';
+
+  @override
+  String get authOrDivider => 'hoặc';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      'Email này đã được liên kết với một phương thức đăng nhập khác. Vui lòng đăng nhập bằng email và mật khẩu.';
+
+  @override
+  String get authErrorPopupBlocked =>
+      'Cửa sổ đăng nhập đã bị chặn. Vui lòng cho phép cửa sổ bật lên cho trang này rồi thử lại.';
+
+  @override
   String get authVerifyEmailSubtitle =>
       'Xác minh email để hoàn tất thiết lập tài khoản của bạn.';
 

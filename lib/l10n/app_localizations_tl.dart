@@ -1771,6 +1771,20 @@ class AppLocalizationsTl extends AppLocalizations {
   String get authErrorGeneric => 'May nangyaring mali. Pakisubukang muli.';
 
   @override
+  String get authContinueWithGoogle => 'Magpatuloy gamit ang Google';
+
+  @override
+  String get authOrDivider => 'o';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      'Naka-link na ang email na ito sa ibang paraan ng pag-sign in. Mag-log in gamit ang iyong email at password.';
+
+  @override
+  String get authErrorPopupBlocked =>
+      'Na-block ang window ng pag-sign in. Payagan ang mga pop-up para sa site na ito at subukang muli.';
+
+  @override
   String get authVerifyEmailSubtitle =>
       'I-verify ang inyong email upang matapos ang pag-set up ng inyong account.';
 

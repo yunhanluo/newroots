@@ -1752,6 +1752,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorGeneric => 'Something went wrong. Please try again.';
 
   @override
+  String get authContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get authOrDivider => 'or';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      'This email is already linked to another sign-in method. Log in with your email and password.';
+
+  @override
+  String get authErrorPopupBlocked =>
+      'The sign-in window was blocked. Allow pop-ups for this site and try again.';
+
+  @override
   String get authVerifyEmailSubtitle =>
       'Verify your email to finish setting up your account.';
 
