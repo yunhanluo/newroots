@@ -1,7 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Authentication service backed by Firebase Auth (email/password).
+/// Authentication service backed by Firebase Auth (email/password, Google).
 class AuthService {
   AuthService(this._auth);
 
@@ -42,6 +43,24 @@ class AuthService {
       } catch (_) {
         // Account is created; the user can resend from the verification screen.
       }
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(_errorCode(e));
+    }
+  }
+
+  /// Signs in with a Google account, creating the Firebase user on first use.
+  /// Returns true when a new account was created.
+  Future<bool> signInWithGoogle({String? languageCode}) async {
+    final provider = GoogleAuthProvider()
+      ..setCustomParameters({'prompt': 'select_account'});
+    try {
+      if (languageCode != null && languageCode.isNotEmpty) {
+        await _auth.setLanguageCode(languageCode);
+      }
+      final credential = kIsWeb
+          ? await _auth.signInWithPopup(provider)
+          : await _auth.signInWithProvider(provider);
+      return credential.additionalUserInfo?.isNewUser ?? false;
     } on FirebaseAuthException catch (e) {
       throw AuthException(_errorCode(e));
     }
@@ -119,6 +138,16 @@ class AuthService {
         return AuthErrorCode.network;
       case 'too-many-requests':
         return AuthErrorCode.tooManyRequests;
+      case 'account-exists-with-different-credential':
+        return AuthErrorCode.accountExistsWithDifferentCredential;
+      case 'popup-blocked':
+        return AuthErrorCode.popupBlocked;
+      case 'popup-closed-by-user':
+      case 'cancelled-popup-request':
+      case 'web-context-canceled':
+      case 'web-context-cancelled':
+      case 'canceled':
+        return AuthErrorCode.cancelled;
       default:
         return AuthErrorCode.unknown;
     }
@@ -133,6 +162,9 @@ enum AuthErrorCode {
   weakPassword,
   network,
   tooManyRequests,
+  accountExistsWithDifferentCredential,
+  popupBlocked,
+  cancelled,
   unknown,
 }
 

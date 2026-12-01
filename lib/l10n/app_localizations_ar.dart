@@ -1732,6 +1732,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authErrorGeneric => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
 
   @override
+  String get authContinueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get authOrDivider => 'أو';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      'هذا البريد الإلكتروني مرتبط بطريقة تسجيل دخول أخرى. سجّل الدخول باستخدام بريدك الإلكتروني وكلمة المرور.';
+
+  @override
+  String get authErrorPopupBlocked =>
+      'تم حظر نافذة تسجيل الدخول. اسمح بالنوافذ المنبثقة لهذا الموقع ثم حاول مرة أخرى.';
+
+  @override
   String get authVerifyEmailSubtitle =>
       'تحقق من بريدك الإلكتروني لإكمال إعداد حسابك.';
 

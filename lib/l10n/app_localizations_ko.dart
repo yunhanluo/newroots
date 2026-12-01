@@ -1685,6 +1685,20 @@ class AppLocalizationsKo extends AppLocalizations {
   String get authErrorGeneric => '문제가 발생했습니다. 다시 시도해 주세요.';
 
   @override
+  String get authContinueWithGoogle => 'Google로 계속하기';
+
+  @override
+  String get authOrDivider => '또는';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      '이 이메일은 이미 다른 로그인 방법에 연결되어 있습니다. 이메일과 비밀번호로 로그인해 주세요.';
+
+  @override
+  String get authErrorPopupBlocked =>
+      '로그인 창이 차단되었습니다. 이 사이트의 팝업을 허용한 후 다시 시도해 주세요.';
+
+  @override
   String get authVerifyEmailSubtitle => '계정 설정을 완료하려면 이메일을 인증해 주세요.';
 
   @override

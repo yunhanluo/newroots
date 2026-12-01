@@ -7,6 +7,7 @@ import '../../../core/services/auth_service.dart';
 import '../../../core/widgets/language_menu_button.dart';
 import '../../../l10n/app_localizations.dart';
 import 'widgets/auth_widgets.dart';
+import 'widgets/google_sign_in_button.dart';
 
 /// Log-in screen (email/password). Minimalist green & white UI.
 class AuthScreen extends ConsumerStatefulWidget {
@@ -194,6 +195,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         label: l10n.actionLogIn,
                         loading: _loading,
                         onPressed: _canSubmit ? _logIn : null,
+                      ),
+                      const SizedBox(height: 16),
+                      const AuthOrDivider(),
+                      const SizedBox(height: 16),
+                      GoogleSignInButton(
+                        enabled: !_loading,
+                        onError: (message) => setState(() {
+                          _error = message;
+                          _notice = null;
+                        }),
                       ),
                       const SizedBox(height: 16),
                       Wrap(

@@ -1743,6 +1743,20 @@ class AppLocalizationsHi extends AppLocalizations {
   String get authErrorGeneric => 'कुछ गलत हो गया। कृपया फिर से कोशिश करें।';
 
   @override
+  String get authContinueWithGoogle => 'Google के साथ जारी रखें';
+
+  @override
+  String get authOrDivider => 'या';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      'यह ईमेल पहले से किसी अन्य साइन-इन तरीके से जुड़ा है। अपने ईमेल और पासवर्ड से लॉग इन करें।';
+
+  @override
+  String get authErrorPopupBlocked =>
+      'साइन-इन विंडो ब्लॉक हो गई। इस साइट के लिए पॉप-अप की अनुमति दें और फिर से कोशिश करें।';
+
+  @override
   String get authVerifyEmailSubtitle =>
       'अपना खाता पूरा करने के लिए अपना ईमेल सत्यापित करें।';
 

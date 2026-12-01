@@ -1664,6 +1664,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authErrorGeneric => '出了点问题，请重试。';
 
   @override
+  String get authContinueWithGoogle => '使用 Google 账号继续';
+
+  @override
+  String get authOrDivider => '或';
+
+  @override
+  String get authErrorAccountExistsDifferentMethod =>
+      '此邮箱已关联其他登录方式，请使用邮箱和密码登录。';
+
+  @override
+  String get authErrorPopupBlocked => '登录窗口被拦截。请允许此网站的弹出窗口后重试。';
+
+  @override
   String get authVerifyEmailSubtitle => '请验证您的电子邮箱以完成账户设置。';
 
   @override

@@ -10,6 +10,7 @@ import '../../../core/services/pending_signup_store.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../welcome/presentation/welcome_screen.dart';
 import 'widgets/auth_widgets.dart';
+import 'widgets/google_sign_in_button.dart';
 
 /// Create-account screen (email/password). Minimalist green & white UI.
 class SignupScreen extends ConsumerStatefulWidget {
@@ -260,6 +261,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         label: l10n.actionCreateAccount,
                         loading: _loading,
                         onPressed: _canSubmit ? _createAccount : null,
+                      ),
+                      const SizedBox(height: 16),
+                      const AuthOrDivider(),
+                      const SizedBox(height: 16),
+                      GoogleSignInButton(
+                        enabled: !_loading,
+                        onError: (message) => setState(() => _error = message),
                       ),
                       const SizedBox(height: 16),
                       Wrap(

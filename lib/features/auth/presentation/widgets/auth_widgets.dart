@@ -181,6 +181,11 @@ String localizedAuthError(AppLocalizations l10n, AuthErrorCode code) {
       return l10n.authErrorNetwork;
     case AuthErrorCode.tooManyRequests:
       return l10n.authErrorTooManyRequests;
+    case AuthErrorCode.accountExistsWithDifferentCredential:
+      return l10n.authErrorAccountExistsDifferentMethod;
+    case AuthErrorCode.popupBlocked:
+      return l10n.authErrorPopupBlocked;
+    case AuthErrorCode.cancelled:
     case AuthErrorCode.unknown:
       return l10n.authErrorGeneric;
   }
