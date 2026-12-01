@@ -262,13 +262,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         loading: _loading,
                         onPressed: _canSubmit ? _createAccount : null,
                       ),
-                      const SizedBox(height: 16),
-                      const AuthOrDivider(),
-                      const SizedBox(height: 16),
-                      GoogleSignInButton(
-                        enabled: !_loading,
-                        onError: (message) => setState(() => _error = message),
-                      ),
+                      if (AuthService.supportsGoogleSignIn) ...[
+                        const SizedBox(height: 16),
+                        const AuthOrDivider(),
+                        const SizedBox(height: 16),
+                        GoogleSignInButton(
+                          enabled: !_loading,
+                          onError: (message) =>
+                              setState(() => _error = message),
+                        ),
+                      ],
                       const SizedBox(height: 16),
                       Wrap(
                         alignment: WrapAlignment.center,

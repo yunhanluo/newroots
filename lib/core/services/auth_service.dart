@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Authentication service backed by Firebase Auth (email/password, Google).
@@ -47,6 +48,12 @@ class AuthService {
       throw AuthException(_errorCode(e));
     }
   }
+
+  /// Firebase's provider flow exists only on web, Android and iOS.
+  static bool get supportsGoogleSignIn =>
+      kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS;
 
   /// Signs in with a Google account, creating the Firebase user on first use.
   /// Returns true when a new account was created.

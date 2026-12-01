@@ -196,16 +196,18 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         loading: _loading,
                         onPressed: _canSubmit ? _logIn : null,
                       ),
-                      const SizedBox(height: 16),
-                      const AuthOrDivider(),
-                      const SizedBox(height: 16),
-                      GoogleSignInButton(
-                        enabled: !_loading,
-                        onError: (message) => setState(() {
-                          _error = message;
-                          _notice = null;
-                        }),
-                      ),
+                      if (AuthService.supportsGoogleSignIn) ...[
+                        const SizedBox(height: 16),
+                        const AuthOrDivider(),
+                        const SizedBox(height: 16),
+                        GoogleSignInButton(
+                          enabled: !_loading,
+                          onError: (message) => setState(() {
+                            _error = message;
+                            _notice = null;
+                          }),
+                        ),
+                      ],
                       const SizedBox(height: 16),
                       Wrap(
                         alignment: WrapAlignment.center,
