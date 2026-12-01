@@ -152,7 +152,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'roadmap',
             name: Routes.roadmap,
-            builder: (context, state) => const RoadmapScreen(),
+            builder: (context, state) => RoadmapScreen(
+              autoGenerate: state.uri.queryParameters['generate'] == '1',
+            ),
           ),
           GoRoute(
             path: 'housing',
